@@ -1,0 +1,164 @@
+/* Dashboard Styling */
+body {
+    background-color: #f4f7f6;
+}
+
+/* Navbar */
+.navbar-blue {
+    background-color: #004d80;
+    /* Darker blue for professional look */
+    color: white;
+}
+
+.navbar-blue .navbar-brand,
+.navbar-blue .text-white {
+    color: white !important;
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Sidebar */
+.sidebar {
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    background-color: #e8f5e9;
+    /* Light green/mint tint from screenshot */
+    padding-top: 60px;
+    /* Space for navbar */
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 1000;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar.active {
+    transform: translateX(0);
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active-link {
+    background-color: #c8e6c9;
+    /* Darker green hover */
+    color: #1b5e20;
+    border-left: 4px solid #1b5e20;
+}
+
+.sidebar-link i {
+    margin-right: 15px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Main Content Wrapper */
+.main-wrapper {
+    transition: margin-left 0.3s ease-in-out;
+    padding-top: 20px;
+}
+
+.main-wrapper.sidebar-open {
+    margin-left: 250px;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(0, 77, 128, 0.8), rgba(0, 77, 128, 0.8)), url('hero-bg.jpg');
+    /* Fallback or overlay */
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 60px 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.enroll-btn {
+    background-color: white;
+    color: #004d80;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 20px;
+    font-weight: 700;
+    margin-top: 20px;
+    transition: transform 0.2s;
+}
+
+.enroll-btn:hover {
+    transform: scale(1.05);
+    background-color: #f0f0f0;
+}
+
+/* Course Cards */
+.section-title {
+    text-align: center;
+    color: #2e7d32;
+    /* Green title */
+    margin-bottom: 30px;
+    font-weight: 700;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: #e0e0e0;
+    margin: 10px auto;
+}
+
+.card-course {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 100%;
+}
+
+.card-course:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-body h5 {
+    color: #004d80;
+    font-weight: 600;
+}
+
+.duration-text {
+    color: #2e7d32;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .main-wrapper.sidebar-open {
+        margin-left: 0;
+        /* Overlay on mobile */
+    }
+
+    .sidebar {
+        width: 80%;
+        /* Wider on mobile */
+    }
+}
